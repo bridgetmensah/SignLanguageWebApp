@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤟 Sign Language Detection</h1>
+            <p class="subtitle">Real-time detection of 6 sign language gestures</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Webcam Section -->
+            <div class="webcam-section">
+                <div class="video-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">
+                        <span class="btn-icon">📷</span> Start Camera
+                    </button>
+                    <button id="captureBtn" class="btn btn-success" disabled>
+                        <span class="btn-icon">📸</span> Capture & Detect
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>
+                        <span class="btn-icon">⏹️</span> Stop Camera
+                    </button>
+                </div>
+
+                <div class="status" id="status">
+                    Click "Start Camera" to begin
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h2>Detection Results</h2>
+                
+                <div id="predictionResult" class="prediction-result">
+                    <div class="no-result">
+                        <span class="icon">👋</span>
+                        <p>No prediction yet</p>
+                        <p class="hint">Capture an image to see results</p>
+                    </div>
+                </div>
+
+                <div id="capturedImage" class="captured-image" style="display: none;">
+                    <h3>Captured Image</h3>
+                    <img id="capturedImg" src="" alt="Captured frame">
+                </div>
+
+                <div id="probabilitiesChart" class="probabilities-chart" style="display: none;">
+                    <h3>All Probabilities</h3>
+                    <div id="probabilitiesBars"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supported Gestures -->
+        <div class="gestures-info">
+            <h3>Supported Gestures</h3>
+            <div class="gestures-grid">
+                <div class="gesture-card">Thank You</div>
+                <div class="gesture-card">Yes</div>
+                <div class="gesture-card">Hello</div>
+                <div class="gesture-card">No</div>
+                <div class="gesture-card">Perfect</div>
+                <div class="gesture-card">Bye</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
