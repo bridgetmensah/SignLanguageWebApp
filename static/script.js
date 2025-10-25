@@ -1,3 +1,4 @@
+
 // Get DOM elements
 const webcam = document.getElementById('webcam');
 const canvas = document.getElementById('canvas');

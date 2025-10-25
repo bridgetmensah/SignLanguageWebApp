@@ -23,26 +23,30 @@ def load_model():
     global model
     try:
         # Load ResNet18 architecture (matching your Colab training exactly)
-        try:
-            from torchvision.models import ResNet18_Weights
-            model = models.resnet18(weights=None)  # No pretrained weights for inference
-        except Exception:
-            model = models.resnet18(pretrained=False)
+        model = models.mobilenet_v2(pretrained=False)  # No pretrained weights for inference
         
         # Replace the final fully-connected layer to match 6 classes
-        in_features = model.fc.in_features  # 512 for ResNet18
-        model.fc = nn.Linear(in_features, 6)
+        in_features = model.classifier[1].in_features  # 512 for ResNet18
+        model.classifier[1] = nn.Linear(in_features, len(CLASS_NAMES))
         
         # Check if model file exists
-        model_path = 'sign_lang_demo1 (1).pth'
+        model_path = 'sign_lang_V2.pth'
         if not os.path.exists(model_path):
             print(f"WARNING: {model_path} not found!")
             print("Please download it from Google Drive and place it in the project root directory.")
             return False
         
-        # Load the trained weights
-        state_dict = torch.load(model_path, map_location=device)
-        model.load_state_dict(state_dict)
+        # Load the checkpoint
+        checkpoint = torch.load(model_path, map_location=device)
+
+        #check if the checkpoint has a model_state_dict key
+        if 'model_state_dict'  in checkpoint:
+            model.load_state_dict(checkpoint['model_state_dict'])
+            class_to_idx = checkpoint.get('class_to_idx', {})
+            print(f"Model loaded successfully on Test accuracy: {checkpoint.get('test_accuracy', 'N/A')}%")
+        else:
+            model.load_state_dict(checkpoint)
+        
         model.to(device)
         model.eval()  # Set to evaluation mode - CRITICAL!
         
